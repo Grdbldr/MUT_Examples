@@ -2,7 +2,7 @@
 !   Pumping from 2D planar aquifer
 build modflow usg
 
-    nodal control volumes
+    !nodal control volumes
     saturated flow
 
     ! -----------------------------------Grid definition
@@ -46,6 +46,9 @@ build modflow usg
         gwf kh
         .0023
 
+        gwf kv
+        .0023
+
         gwf ss
         7.5e-4
         
@@ -82,14 +85,22 @@ build modflow usg
     gwf
         clear chosen cells
         
-        choose cell at xyz
-        5000.  5000.  0.0
-        choose cell at xyz
-        5000.  5000.  1.0
-
+        !choose cell at xyz
+        !5000.  5000.  0.0
+        !choose cell at xyz
+        !5000.  5000.  1.0
+		choose cell at xyz
+		5000.  5000.  0.5
         
         gwf well
-        -2.0e-3  
+        -4.0e-3  
+
+        ! Constant head on all cells along the outer domain perimeter
+        clear chosen cells
+        include PerimeterCells.instructions
+
+        gwf constant head
+        0.0
     
                 
     ! -----------------------------------Output Control
